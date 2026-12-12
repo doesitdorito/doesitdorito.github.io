@@ -13,18 +13,32 @@
 
   <h2>Best Videos — Start Here</h2>
   <ul>
-    <li><a href="https://youtube.com" onclick="if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){window.location='youtube://https://youtube.com false;}">They Were Scared to Look</a> — The girls cover their eyes and ears before Dad tries a wild combo.</li>
-    <li><a href="https://youtube.com" onclick="if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){window.location='youtube://https://youtube.com false;}">What's Her Aura Score?</a> — Surprise dinner-table singing met with deadpan dad confusion.</li>
-    <li><a href="https://youtube.com" onclick="if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){window.location='youtube://https://youtube.com false;}">The Math Doesn't Math</a> — Off-camera reflection riddle that leaves Dad baffled.</li>
-    <li><a href="https://youtube.com" onclick="if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){window.location='youtube://https://youtube.com false;}">12 Wild Combos Recap</a> — Fast montage from cheeseburgers and Alfredo to pumpkin pie.</li>
-    <li><a href="https://youtube.com" onclick="if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){window.location='youtube://https://youtube.com false;}">Cherry Cheesecake Milkshake Test</a> — Flamin' Hot Doritos paired with a sweet shake.</li>
+    <li><a data-yt="/shorts/zZzHcdOEa0E" href="#">They Were Scared to Look</a> — The girls cover their eyes and ears before Dad tries a wild combo.</li>
+    <li><a data-yt="/shorts/SnpQR8bxbHg" href="#">What's Her Aura Score?</a> — Surprise dinner-table singing met with deadpan dad confusion.</li>
+    <li><a data-yt="/shorts/4LAgVtOTZyY" href="#">The Math Doesn't Math</a> — Off-camera reflection riddle that leaves Dad baffled.</li>
+    <li><a data-yt="/shorts/aoFJm6JbOt0" href="#">12 Wild Combos Recap</a> — Fast montage from cheeseburgers and Alfredo to pumpkin pie.</li>
+    <li><a data-yt="/shorts/JcE10V1E55A" href="#">Cherry Cheesecake Milkshake Test</a> — Flamin' Hot Doritos paired with a sweet shake.</li>
   </ul>
 
   <h2>Watch &amp; Subscribe</h2>
   <ul>
-    <li><a href="https://youtube.com" onclick="if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){window.location='youtube://https://youtube.com false;}">Official YouTube Channel</a></li>
-    <li><a href="https://youtube.com" onclick="if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){window.location='youtube://https://youtube.com false;}">Full Taste-Test Episodes Playlist</a></li>
-    <li><a href="https://youtube.com" onclick="if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){window.location='youtube://https://youtube.com false;}">All YouTube Shorts</a></li>
+    <li><a data-yt="/@DoesItDorito" href="#">Official YouTube Channel</a></li>
+    <li><a data-yt="/playlist?list=PLXCclk1Cie8w" href="#">Full Taste-Test Episodes Playlist</a></li>
+    <li><a data-yt="/@DoesItDorito/shorts" href="#">All YouTube Shorts</a></li>
   </ul>
+
+  <script>
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    document.querySelectorAll('a[data-yt]').forEach(link => {
+      const path = link.getAttribute('data-yt');
+      link.href = 'https://youtube.com' + path;
+      if (isIOS) {
+        link.onclick = (e) => {
+          e.preventDefault();
+          window.location = 'youtube://https://youtube.com' + path;
+        };
+      }
+    });
+  </script>
 </body>
 </html>
