@@ -6,3 +6,5 @@ Allow: /
 
 User-agent: Googlebot
 Allow: /
+
+Sitemap: https://doesitdorito.com/sitemap.xml
