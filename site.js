@@ -94,11 +94,11 @@ document.addEventListener('keydown', event => {
 })
 function highlight() {
   let section = '#home'
-  $$('#nav a').forEach(a => {
+  $$('#nav a[href^="#"]').forEach(a => {
     if ($(a.hash).getBoundingClientRect().top < innerHeight * 0.36) section = a.hash
   })
   if (innerHeight + scrollY >= document.body.offsetHeight-5) section = '#suggest'
-  $$('#nav a').forEach(a => a.hash === section ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'))
+  $$('#nav a[href^="#"]').forEach(a => a.hash === section ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'))
 }
 addEventListener('scroll', highlight, {passive:true})
 highlight()

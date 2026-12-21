@@ -54,6 +54,13 @@ h1{display:block;position:relative;width:95%;transform:rotate(-4deg);margin:0 0 
 .copy p{font-size:clamp(1.09rem,1.5vw,1.34rem);font-weight:700;line-height:1.43;text-shadow:0 2px 1px #950e1760;letter-spacing:-.02em}
 .actions{flex-wrap:wrap;gap:17px;margin-top:clamp(22px,2vw,31px)}
 .art{position:absolute;bottom:0;width:min(45%,560px);right:2.8%;z-index:0}
+.art .arcade{position:absolute;left:0;bottom:14%;background:var(--gold);color:var(--ink);border-radius:999px;transform:rotate(-6deg);font-size:clamp(1rem,1.45vw,1.32rem);padding:0 1em;min-height:clamp(48px,4vw,58px);z-index:1}
+.art .arcade svg{width:1.52em;height:1.2em}
+.art .arcade:hover,.art .arcade:focus-visible{transform:translateY(-4px) rotate(-3deg)}
+.art .arcade:active{transform:translateY(2px) rotate(-6deg)}
+@media(max-width:740px){
+ .art .arcade{left:-7%;bottom:26%;min-height:46px;font-size:clamp(.87rem,3.9vw,1.04rem);padding:0 .85em;gap:.4em;border-width:2.5px}
+}
 .art img{filter:drop-shadow(-7px 14px 10px #53050838)}
 .note{font:400 clamp(1.45rem,2.2vw,2rem)/.9 Hand,cursive;text-align:center;color:white;position:absolute;right:-12%;top:70%;transform:rotate(9deg);text-shadow:1px 2px 3px #6f130bab}
 .note svg{position:absolute;top:92%;left:-25%;width:65%;height:auto;transform:rotate(7deg)}
