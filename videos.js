@@ -58,6 +58,12 @@ const videos = {
   ],
   "shorts": [
     [
+      "KkMccIFnfGw",
+      "Dad Folded Immediately 😂 #DoesItDorito #doritos #shorts",
+      null,
+      "youtube"
+    ],
+    [
       "L8XS3L_6wYw",
       "Dad Had No Idea 👀 #DoesItDorito #doritos #shorts",
       null,
