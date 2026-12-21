@@ -93,13 +93,6 @@ highlight()
 const combo = $('#combo')
 const sendButton = $('#sendCombo')
 const statusLine = $('#sendStatus')
-const formId = combo.dataset.formId
-const direct = /^[a-zA-Z0-9_-]+$/.test(formId || '')
-if (direct) {
-  sendButton.textContent = 'Submit my combo'
-  $('#howToSend').textContent = 'Send your idea straight to the family. Please leave out names and contact details.'
-  $('#formNote').hidden = false
-}
 combo.onsubmit = async event => {
   event.preventDefault()
   if (sendButton.disabled) return
@@ -108,15 +101,6 @@ combo.onsubmit = async event => {
   if (!food) {
     statusLine.textContent = 'Add a food to pair with your chips.'
     $('#food').focus()
-    return
-  }
-  if (!direct) {
-    const chips = flavor === 'Dad’s choice' ? 'Dad’s favorite Doritos' : flavor + ' Doritos'
-    $('#idea').value = 'Try ' + chips + ' with ' + food + '! Does it Dorito?'
-    $('#result').textContent = ''
-    combo.hidden = true
-    $('#comment').hidden = false
-    $('#copy').focus({preventScroll:true})
     return
   }
   const data = new FormData()
@@ -129,7 +113,7 @@ combo.onsubmit = async event => {
   for (const el of [sendButton, $('#flavor'), $('#food')]) el.disabled = true
   statusLine.textContent = 'Sending your combo…'
   try {
-    const response = await fetch('https://formspree.io/f/' + formId, {
+    const response = await fetch(combo.action, {
       method: 'POST', body: data, headers: { Accept: 'application/json' },
       signal: controller.signal, credentials: 'omit'
     })
@@ -157,22 +141,6 @@ $('#anotherCombo').onclick = () => {
   $('#thanks').hidden = true
   combo.hidden = false
   $('#flavor').focus()
-}
-$('#copy').onclick = async () => {
-  try {
-    await navigator.clipboard.writeText($('#idea').value)
-    $('#result').textContent = 'Copied! Paste it in the YouTube comments.'
-  } catch {
-    $('#idea').focus()
-    $('#idea').select()
-    $('#result').textContent = 'Use Copy on the selected text.'
-  }
-}
-$('#idea').oninput = () => $('#result').textContent = ''
-$('.edit').onclick = () => {
-  $('#comment').hidden = true
-  $('#combo').hidden = false
-  $('#food').focus()
 }
 const moon = $('.moon')
 function setNight(enabled) {

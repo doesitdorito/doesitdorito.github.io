@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://doesitdorito.com/">
 <link rel="preload" href="fonts/lilita.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=combo1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,7 +52,7 @@
 }
 </script>
 <script src="videos.js" defer></script>
-<script src="site.js" defer></script>
+<script src="site.js?v=combo1" defer></script>
 </head>
 <body id="home">
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -115,29 +115,23 @@
 <section id="suggest">
 <div class="wrap suggest">
 <div><h2>What should<br> we <em>try next?</em></h2>
-<p>Think you can top a cherry cheesecake milkshake? Pick a chip and tell us what to dunk it in. <span id="howToSend">Share your combo in the YouTube comments.</span></p></div>
-<form id="combo" data-form-id="" method="post">
+<p>Think you can top a cherry cheesecake milkshake? Pick a chip and tell us what to dunk it in. Send your idea straight to the family. Please leave out names and contact details.</p></div>
+<form id="combo" action="https://formspree.io/f/xzegjgae" method="post">
 <h3>Suggest a combo</h3>
 <label for="flavor">Doritos flavor</label>
-<select id="flavor"><option>Nacho Cheese</option><option>Cool Ranch</option><option>Flamin’ Hot</option><option>Spicy Sweet Chili</option><option>Spicy Nacho</option><option>Dad’s choice</option></select>
+<input type="hidden" name="subject" value="DID | New Combo Request">
+<select id="flavor" name="Doritos flavor"><option>Nacho Cheese</option><option>Cool Ranch</option><option>Flamin’ Hot</option><option>Spicy Sweet Chili</option><option>Spicy Nacho</option><option>Dad’s choice</option></select>
 <label for="food">Pair it with</label>
-<input id="food" placeholder="Caramel popcorn, anyone?" required maxlength="80" pattern=".*\S.*">
+<input id="food" name="Food pairing" placeholder="Caramel popcorn, anyone?" required maxlength="80" pattern=".*\S.*">
 <input id="leaveEmpty" type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
-<p id="formNote" hidden>Formspree processes your suggestion and forwards it to the DID inbox.</p>
-<button class="btn dark" id="sendCombo" type="submit">Make my comment</button>
+<p id="formNote">Formspree processes your suggestion and forwards it to the DID inbox.</p>
+<button class="btn dark" id="sendCombo" type="submit">Submit my combo</button>
 <div id="sendStatus" role="status" aria-live="polite"></div>
-<noscript>Turn on JavaScript or share your idea in the <a href="https://youtu.be/JUN71Y1Hx9k">YouTube comments</a>.</noscript>
 </form>
 <div id="thanks" hidden>
 <h3 id="thanksTitle" tabindex="-1">Combo submitted!</h3>
 <p>Thanks for the idea. Dad may have questions.</p>
 <button type="button" class="btn dark" id="anotherCombo">Suggest another</button>
-</div>
-<div id="comment" hidden>
-<h3>Your YouTube comment</h3><textarea id="idea" aria-label="Your suggested comment" rows="3" maxlength="300"></textarea>
-<p>Copy your idea, then paste it into the comments on our featured episode.</p>
-<div class="actions"><button class="btn dark" id="copy">Copy</button><a class="btn light" href="https://www.youtube.com/watch?v=JUN71Y1Hx9k" target="_blank" rel="noopener">Open YouTube</a></div>
-<div id="result" role="status"></div><button class="edit" type="button">Edit combo</button>
 </div>
 </div>
 </section>
