@@ -141,6 +141,7 @@ combo.onsubmit = async event => {
     combo.hidden = true
     $('#thanks').hidden = false
     $('#thanksTitle').focus({preventScroll:true})
+    document.dispatchEvent(new Event('combo-confirmed'))
     statusLine.textContent = ''
   } catch {
     statusLine.textContent = 'We couldn’t confirm your submission. Your idea is still here. Check your connection and try again later.'
