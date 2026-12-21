@@ -1,0 +1,65 @@
+name: Refresh YouTube videos
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/youtube.yml', '.github/sync.py']
+permissions: {}
+concurrency:
+  group: did-youtube
+  cancel-in-progress: false
+jobs:
+  channel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      episodes: ${{ steps.read.outputs.episodes }}
+      shorts: ${{ steps.read.outputs.shorts }}
+    steps:
+      - name: Read public channel metadata only
+        id: read
+        shell: bash
+        run: |
+          python3 -m pip install --disable-pip-version-check --no-deps yt-dlp
+          read_tab() {
+            python3 -m yt_dlp --ignore-config --flat-playlist --simulate --playlist-end 50 --dump-single-json \
+              "https://www.youtube.com/@doesitdorito/$1" |
+              jq -ce '[.entries[] | select(.live_status != "is_upcoming" and .live_status != "is_live") | [.id, .title, .duration]]'
+          }
+          episodes=$(read_tab videos)
+          shorts=$(read_tab shorts)
+          printf 'episodes=%s\nshorts=%s\n' "$episodes" "$shorts" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: channel
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Merge validated uploads into the existing catalog
+        env:
+          EPISODES: ${{ needs.channel.outputs.episodes }}
+          SHORTS: ${{ needs.channel.outputs.shorts }}
+        run: python3 .github/sync.py
+      - name: Publish changed catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet -- videos.js; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- videos.js
+            git commit -m "Refresh Does It Dorito? uploads"
+            git push origin HEAD:main
+          fi
+          # GITHUB_TOKEN pushes don't start Pages. Retry a missed build on the next run.
+          if [[ "$(git log -1 --format=%s)" == "Refresh Does It Dorito? uploads" ]] &&
+             [[ "$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit + ":" + .status')" != "$(git rev-parse HEAD):built" ]]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi

@@ -5,24 +5,32 @@ const url = ([id, , duration]) => 'https://www.youtube.com/' + (duration ? 'watc
 let format = 'episodes', expanded = false, current = ''
 function render() {
   const short = format === 'shorts'
-  $('#videoHeading').innerHTML = short ? 'Featured <span class="underline">Shorts</span>' : 'Latest <span class="underline">episodes</span>'
+  const limit = short ? 5 : 3
+  $('#videoHeading').innerHTML = short ? 'Latest <span class="underline">Shorts</span>' : 'Latest <span class="underline">episodes</span>'
   $('#cards').classList.toggle('short', short)
   $('#cards').replaceChildren()
-  videos[format].slice(0, expanded || short ? undefined : 3).forEach(row => {
+  videos[format].slice(0, expanded ? undefined : limit).forEach(row => {
     const [id, title, duration] = row
     const card = document.createElement('a')
     card.href = url(row)
     card.dataset.video = id
     card.innerHTML = '<div class="thumb"><img loading="lazy" alt=""><span></span><i><svg aria-hidden="true"><use href="#play"/></svg></i></div><h3></h3>'
-    card.querySelector('img').src = 'media/' + id + '.jpg'
+    const image = card.querySelector('img')
+    const remote = row[3] === 'youtube'
+    const thumbnail = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'
+    image.onerror = () => {
+      image.onerror = () => { image.onerror = null; image.src = 'front_wordmark_red.png'; image.style.objectFit = 'contain' }
+      image.src = thumbnail
+    }
+    image.src = remote ? 'https://i.ytimg.com/vi/' + id + '/sddefault.jpg' : 'media/' + id + '.jpg'
     card.querySelector('h3').textContent = title
     card.querySelector('span').textContent = duration || 'Short'
     $('#cards').append(card)
   })
-  $('#more').hidden = short
-  $('#playlist').hidden = !short && !expanded
+  $('#more').hidden = videos[format].length <= limit
+  $('#playlist').hidden = !expanded && !$('#more').hidden
   $('#playlist').href = 'https://youtube.com/playlist?list=' + (short ? 'PLMC0omaqXrVU' : 'PLXCclk1Cie8w')
-  $('#more').textContent = expanded ? 'Show fewer episodes' : 'Show all episodes'
+  $('#more').textContent = (expanded ? 'Show fewer ' : 'Show all ') + (short ? 'Shorts' : 'episodes')
   $$('[data-format]').forEach(b => b.setAttribute('aria-pressed', b.dataset.format === format))
 }
 render()
@@ -36,7 +44,7 @@ $('#more').onclick = () => {
   expanded = !expanded
   render()
   if (!expanded) $('#episodes').scrollIntoView()
-  else $('#cards a:nth-child(4)').focus({preventScroll:true})
+  else $$('#cards a')[format === 'shorts' ? 5 : 3]?.focus({preventScroll:true})
 }
 const modal = $('dialog')
 function showVideo(row) {
