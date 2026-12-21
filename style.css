@@ -90,7 +90,7 @@ figcaption{font:400 clamp(1.4rem,2.5vw,2.2rem) Hand;text-align:center;padding:6p
 #suggest{background:var(--wash);color:white;border-bottom:var(--line)}
 .suggest h2{font-size:clamp(3rem,5vw,5rem)}
 .suggest h2 em{font-style:normal;color:var(--gold)}
-form,#comment{background:var(--paper);color:var(--ink);padding:clamp(22px,3vw,43px);box-shadow:6px 7px var(--ink);border:var(--line);border-radius:22px}
+form,#comment,#thanks{background:var(--paper);color:var(--ink);padding:clamp(22px,3vw,43px);box-shadow:6px 7px var(--ink);border:var(--line);border-radius:22px}
 .suggest h3{font-size:2rem;text-transform:uppercase}
 label{font-weight:700;display:block;margin:15px 0 5px}
 input,textarea,select{display:block;border:2px solid var(--ink);border-radius:9px;padding:12px 14px;width:100%;background:white;font-size:1.0625rem}
@@ -191,7 +191,7 @@ iframe{display:block;border:0;height:100%;width:100%}
  .bio p,.suggest p{margin:16px auto}
  figure{width:92%;max-width:420px;padding:10px 10px 3px}
  .suggest{gap:12px}
- form,#comment{text-align:left;max-width:470px;width:100%;margin:auto}
+ form,#comment,#thanks{text-align:left;max-width:470px;width:100%;margin:auto}
  .suggest h3{font-size:1.65rem}
  .suggest h2{font-size:clamp(2.55rem,11vw,3.6rem)}
  footer{flex-wrap:wrap;gap:12px;justify-content:space-between;padding:18px 0 26px}
@@ -232,3 +232,9 @@ iframe{display:block;border:0;height:100%;width:100%}
  .copy .btn{font-size:.82rem;padding:0 .5em}
  .copy .actions{gap:7px}
 }
+
+#formNote{font-size:.9rem;margin:14px 0 0}
+#sendStatus:not(:empty){margin-top:16px;font-weight:700}
+#sendCombo:disabled{cursor:wait;opacity:.72}
+#thanks p{font-size:1.1rem}
+#combo noscript a{text-decoration:underline}

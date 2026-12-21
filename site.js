@@ -90,15 +90,73 @@ function highlight() {
 }
 addEventListener('scroll', highlight, {passive:true})
 highlight()
-$('#combo').onsubmit = e => {
-  e.preventDefault()
+const combo = $('#combo')
+const sendButton = $('#sendCombo')
+const statusLine = $('#sendStatus')
+const formId = combo.dataset.formId
+const direct = /^[a-zA-Z0-9_-]+$/.test(formId || '')
+if (direct) {
+  sendButton.textContent = 'Submit my combo'
+  $('#howToSend').textContent = 'Send your idea straight to the family. Please leave out names and contact details.'
+  $('#formNote').hidden = false
+}
+combo.onsubmit = async event => {
+  event.preventDefault()
+  if (sendButton.disabled) return
   const flavor = $('#flavor').value
-  const chips = flavor === 'Dad’s choice' ? 'Dad’s favorite Doritos' : flavor + ' Doritos'
-  $('#idea').value = 'Try ' + chips + ' with ' + $('#food').value.trim() + '! Does it Dorito?'
-  $('#result').textContent = ''
-  $('#combo').hidden = true
-  $('#comment').hidden = false
-  $('#copy').focus({preventScroll:true})
+  const food = $('#food').value.trim()
+  if (!food) {
+    statusLine.textContent = 'Add a food to pair with your chips.'
+    $('#food').focus()
+    return
+  }
+  if (!direct) {
+    const chips = flavor === 'Dad’s choice' ? 'Dad’s favorite Doritos' : flavor + ' Doritos'
+    $('#idea').value = 'Try ' + chips + ' with ' + food + '! Does it Dorito?'
+    $('#result').textContent = ''
+    combo.hidden = true
+    $('#comment').hidden = false
+    $('#copy').focus({preventScroll:true})
+    return
+  }
+  const data = new FormData()
+  data.set('subject', 'DID | New Combo Request')
+  data.set('Doritos flavor', flavor)
+  data.set('Food pairing', food)
+  data.set('_gotcha', $('#leaveEmpty').value)
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 15000)
+  for (const el of [sendButton, $('#flavor'), $('#food')]) el.disabled = true
+  statusLine.textContent = 'Sending your combo…'
+  try {
+    const response = await fetch('https://formspree.io/f/' + formId, {
+      method: 'POST', body: data, headers: { Accept: 'application/json' },
+      signal: controller.signal, credentials: 'omit'
+    })
+    if (!response.ok) {
+      statusLine.textContent = response.status === 429
+        ? 'Too many suggestions at once. Please try again later.'
+        : 'The form couldn’t accept your combo. Please try later or leave it in our YouTube comments.'
+      return
+    }
+    const receipt = await response.json()
+    if (!receipt || receipt.ok === false || receipt.errors?.length) throw new Error('No confirmation')
+    combo.reset()
+    combo.hidden = true
+    $('#thanks').hidden = false
+    $('#thanksTitle').focus({preventScroll:true})
+    statusLine.textContent = ''
+  } catch {
+    statusLine.textContent = 'We couldn’t confirm your submission. Your idea is still here. Check your connection and try again later.'
+  } finally {
+    clearTimeout(timer)
+    for (const el of [sendButton, $('#flavor'), $('#food')]) el.disabled = false
+  }
+}
+$('#anotherCombo').onclick = () => {
+  $('#thanks').hidden = true
+  combo.hidden = false
+  $('#flavor').focus()
 }
 $('#copy').onclick = async () => {
   try {

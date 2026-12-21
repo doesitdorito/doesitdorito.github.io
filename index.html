@@ -115,15 +115,24 @@
 <section id="suggest">
 <div class="wrap suggest">
 <div><h2>What should<br> we <em>try next?</em></h2>
-<p>Think you can top a cherry cheesecake milkshake? Pick a chip and tell us what to dunk it in. Share your combo in the YouTube comments.</p></div>
-<form id="combo">
+<p>Think you can top a cherry cheesecake milkshake? Pick a chip and tell us what to dunk it in. <span id="howToSend">Share your combo in the YouTube comments.</span></p></div>
+<form id="combo" data-form-id="" method="post">
 <h3>Suggest a combo</h3>
 <label for="flavor">Doritos flavor</label>
 <select id="flavor"><option>Nacho Cheese</option><option>Cool Ranch</option><option>Flamin’ Hot</option><option>Spicy Sweet Chili</option><option>Spicy Nacho</option><option>Dad’s choice</option></select>
 <label for="food">Pair it with</label>
 <input id="food" placeholder="Caramel popcorn, anyone?" required maxlength="80" pattern=".*\S.*">
-<button class="btn dark" type="submit">Make my comment</button>
+<input id="leaveEmpty" type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+<p id="formNote" hidden>Formspree processes your suggestion and forwards it to the DID inbox.</p>
+<button class="btn dark" id="sendCombo" type="submit">Make my comment</button>
+<div id="sendStatus" role="status" aria-live="polite"></div>
+<noscript>Turn on JavaScript or share your idea in the <a href="https://youtu.be/JUN71Y1Hx9k">YouTube comments</a>.</noscript>
 </form>
+<div id="thanks" hidden>
+<h3 id="thanksTitle" tabindex="-1">Combo submitted!</h3>
+<p>Thanks for the idea. Dad may have questions.</p>
+<button type="button" class="btn dark" id="anotherCombo">Suggest another</button>
+</div>
 <div id="comment" hidden>
 <h3>Your YouTube comment</h3><textarea id="idea" aria-label="Your suggested comment" rows="3" maxlength="300"></textarea>
 <p>Copy your idea, then paste it into the comments on our featured episode.</p>
