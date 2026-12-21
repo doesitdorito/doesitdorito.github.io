@@ -1,6 +1,10 @@
 const $ = selector => document.querySelector(selector)
 const $$ = selector => document.querySelectorAll(selector)
 const all = videos.episodes.concat(videos.shorts)
+for (const row of all) {
+  // Keep trailing YouTube tags out of the card and player headings.
+  if (row[3] === 'youtube') row[1] = row[1].replace(/(?:\s+#[^\s#]+)+$/u, '')
+}
 const url = ([id, , duration]) => 'https://www.youtube.com/' + (duration ? 'watch?v=' : 'shorts/') + id
 let format = 'episodes', expanded = false, current = ''
 function render() {

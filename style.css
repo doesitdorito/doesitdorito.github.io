@@ -80,8 +80,8 @@ h2{font-size:clamp(2.5rem,4.25vw,3.9rem);line-height:1;letter-spacing:-.02em}
 #more{margin-top:35px;font-size:1.1rem;min-height:50px}
 #family{background:var(--panel);border-block:var(--line)}
 .bio,.suggest{display:grid;grid-template-columns:.9fr 1fr;align-items:center;gap:9%;padding:85px 0}
-figure{position:relative;padding:14px 14px 4px;max-width:490px;background:var(--paper);border:var(--line);transform:rotate(-4deg);box-shadow:6px 7px var(--ink);color:var(--ink);margin:auto}
-figure div{aspect-ratio:1.8;overflow:hidden}
+figure{position:relative;padding:14px 14px 4px;width:100%;max-width:336px;background:var(--paper);border:var(--line);transform:rotate(-4deg);box-shadow:6px 7px var(--ink);color:var(--ink);margin:auto}
+figure div{aspect-ratio:368/520;overflow:hidden}
 figure img{object-fit:cover;height:100%}
 figure:before{content:"";position:absolute;top:-16px;left:35%;width:28%;height:34px;background:#ffecb9cb;transform:rotate(8deg);box-shadow:0 1px 3px #33100019}
 figcaption{font:400 clamp(1.4rem,2.5vw,2.2rem) Hand;text-align:center;padding:6px 0}
@@ -186,7 +186,7 @@ iframe{display:block;border:0;height:100%;width:100%}
  .thumb{border-radius:15px}
  .bio,.suggest{grid-template-columns:1fr;gap:36px;text-align:center;padding:52px 0}
  .bio p,.suggest p{margin:16px auto}
- figure{width:92%;max-width:420px;padding:10px 10px 3px}
+ figure{width:90%;max-width:320px;padding:10px 10px 3px}
  .suggest{gap:12px}
  form,#thanks{text-align:left;max-width:470px;width:100%;margin:auto}
  .suggest h3{font-size:1.65rem}

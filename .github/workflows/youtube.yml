@@ -39,7 +39,7 @@ jobs:
       contents: write
       pages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
       - name: Merge validated uploads into the existing catalog
@@ -57,9 +57,10 @@ jobs:
             git add -- videos.js
             git commit -m "Refresh Does It Dorito? uploads"
             git push origin HEAD:main
+            sleep 12
           fi
-          # GITHUB_TOKEN pushes don't start Pages. Retry a missed build on the next run.
+          # Some token pushes do not start Pages. Request a build only if needed.
           if [[ "$(git log -1 --format=%s)" == "Refresh Does It Dorito? uploads" ]] &&
-             [[ "$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit + ":" + .status')" != "$(git rev-parse HEAD):built" ]]; then
+             [[ "$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq 'select(.status != "errored") | .commit')" != "$(git rev-parse HEAD)" ]]; then
             gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
           fi
