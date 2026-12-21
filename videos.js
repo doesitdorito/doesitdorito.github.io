@@ -58,6 +58,36 @@ const videos = {
   ],
   "shorts": [
     [
+      "L8XS3L_6wYw",
+      "Dad Had No Idea 👀 #DoesItDorito #doritos #shorts",
+      null,
+      "youtube"
+    ],
+    [
+      "VWInfzfQKyI",
+      "She Needs Lower Expectations 🐉 #DoesItDorito #doritos #shorts",
+      null,
+      "youtube"
+    ],
+    [
+      "Qcij17RDvcI",
+      "She Chose Pandemic 😷 #DoesItDorito #doritos #shorts",
+      null,
+      "youtube"
+    ],
+    [
+      "ENS5eK-jnBs",
+      "Daughter & Mom Roast Dad 😂 #DoesItDorito #doritos #shorts",
+      null,
+      "youtube"
+    ],
+    [
+      "hMjEbHfziw8",
+      "Here We Go Again 🙄 #DoesItDorito #doritos #shorts",
+      null,
+      "youtube"
+    ],
+    [
       "zZzHcdOEa0E",
       "They Were Scared to Look"
     ],
