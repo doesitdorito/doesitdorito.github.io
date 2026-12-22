@@ -54,6 +54,17 @@
 <script src="videos.js?v=uploads1" defer></script>
 <script src="site.js?v=dunk1" defer></script>
 <script src="metrics.js?v=1" defer></script>
+<style>
+.sponsor{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:40px 0;border-bottom:2px dashed currentColor}
+.sponsor small{display:flex;align-items:center;gap:8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.sponsor small::before{content:"";width:12px;height:12px;border:2px solid var(--ink);background:var(--hot);border-radius:50%;flex:none}
+.sponsor h2{font-size:clamp(2rem,3vw,3rem);margin:10px 0}
+.sponsor p{max-width:63ch}
+.sponsor aside{text-align:center}
+.sponsor strong{display:block;font:1.2rem/1.35 Hand,DM,sans-serif;margin-bottom:12px}
+.sponsor .btn{background:var(--gold);color:var(--ink);white-space:normal;padding:10px 16px}
+@media(max-width:780px){.sponsor{grid-template-columns:100%;text-align:center;padding:30px 0}.sponsor small{justify-content:center}.sponsor p{margin:auto}}
+</style>
 </head>
 <body id="home">
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -138,6 +149,34 @@
 </div>
 </div>
 </section>
+<section class="wrap sponsor" aria-labelledby="sponsorTitle">
+<div>
+<small>Official sponsorship status</small>
+<h2 id="sponsorTitle">Still not sponsored by Doritos.</h2>
+<p>We’ve tried dropping hints. We’ve tried dipping their chips into questionable food. We’ve even sacrificed a perfectly good milkshake.</p>
+<p><em>We’re beginning to think they’re playing hard to get.</em></p>
+</div>
+<aside>
+<strong id="sponsorDays">Waiting since Oct 25, 2026</strong>
+<a class="btn" href="mailto:admin@doesitdorito.com?subject=Does%20It%20Dorito%3F%20Sponsorship%20Inquiry&amp;body=Hi%20Does%20It%20Dorito%3F%20team%2C%0D%0A%0D%0ALet%E2%80%99s%20talk%20about%20a%20Doritos%20sponsorship.%0D%0A">Hey Doritos, let’s talk. 👀</a>
+</aside>
+</section>
+<script>
+(() => {
+  const calendar = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Detroit', year: 'numeric', month: 'numeric', day: 'numeric'
+  })
+  const premiere = Date.UTC(2026, 9, 25)
+  const counter = document.getElementById('sponsorDays')
+  function updateDays() {
+    const [month, day, year] = calendar.format(new Date()).split('/').map(Number)
+    const days = Math.max(0, (Date.UTC(year, month - 1, day) - premiere) / 86400000)
+    counter.textContent = days + (days === 1 ? ' day' : ' days') + ' and counting…'
+  }
+  updateDays()
+  setInterval(updateDays, 60000)
+})()
+</script>
 </main>
 <footer class="wrap"><a class="brand" href="#home"><img src="front_wordmark_red.png" alt="Does It Dorito? Home" width="1800" height="776"></a><small>Family comedy &amp; taste tests · Does It Dorito?<br>Site analytics by <a href="https://umami.is/privacy" rel="noopener noreferrer" target="_blank"><u>Umami</u></a></small><a href="https://www.youtube.com/@doesitdorito" target="_blank" rel="noopener">@DoesItDorito</a><button class="moon" type="button" aria-label="After dark" aria-pressed="false" title="After dark"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#ffbd28" stroke="#1a0c07" stroke-width="2.8" stroke-linejoin="round" d="M5 17C12 33 36 34 43 13C46 29 36 42 24 42C11 42 2 31 5 17Z"/><path fill="currentColor" d="M27 1Q28 10 36 11Q28 12 27 21Q26 12 18 11Q26 10 27 1M12 6Q13 11 17 12Q13 13 12 18Q11 13 7 12Q11 11 12 6"/></svg></button></footer>
 <dialog aria-labelledby="nowPlaying">
